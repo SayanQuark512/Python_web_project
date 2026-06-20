@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="quiz-container">
+
+    <div class="question-card">
+
+        <h2 class="quiz-title">
+            🏆 Quiz Result
+        </h2>
+
+        <br>
+
+        <p>
+            👤 Username:
+            <strong>{{ result.username }}</strong>
+        </p>
+
+        <p>
+            📚 Subject:
+            <strong>{{ result.subject|capitalize }}</strong>
+        </p>
+
+        <p>
+            ✅ Score:
+            <strong>{{ result.score }}/2</strong>
+        </p>
+
+        <p>
+            🎯 Accuracy:
+            <strong>
+                {{ (result.score|int / 2 * 100)|round(1) }}%
+            </strong>
+        </p>
+
+        <hr>
+
+        <h3>
+            📖 Correct Answers
+        </h3>
+
+        <ul>
+
+            {% if result.subject == "physics" %}
+
+                <li>SI unit of Force → Newton</li>
+                <li>Speed of light → 3x10^8</li>
+
+            {% elif result.subject == "math" %}
+
+                <li>2 + 2 → 4</li>
+                <li>Value of Pi → 3.14</li>
+
+            {% elif result.subject == "programming" %}
+
+                <li>Python is a → Language</li>
+                <li>HTML → HyperText Markup Language</li>
+
+            {% elif result.subject == "gk" %}
+
+                <li>Capital of India → Delhi</li>
+                <li>National Animal → Tiger</li>
+
+            {% endif %}
+
+        </ul>
+
+        <br>
+
+        <a href="/">
+            <button class="submit-btn">
+                🔄 Back to Home
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

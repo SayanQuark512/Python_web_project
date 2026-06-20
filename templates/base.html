@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quiz Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="top-bar">
+
+            <button class="menu-btn" onclick="toggleMenu()">
+                ☰
+            </button>
+
+            <h1>Quiz Management System</h1>
+
+        </div>
+
+        <div id="menu" class="menu-content">
+	    <a href="/login">🔐 Login</a>
+
+   
+            
+
+            <a href="/">🏠 Home</a>
+
+            <a href="/quiz">🧠 Quiz</a>
+	    <a href="/Griffith electrodynamics Answers">📖 PHYSICS BOOKS SOLUTIONS</a>
+	    <button onclick="toggleDarkMode()">
+                🌙 Dark Mode
+            </button>
+	    
+
+        </div>
+
+        <hr>
+
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+<script>
+
+function toggleMenu(){
+
+    var menu = document.getElementById("menu");
+
+    if(menu.style.display === "block"){
+        menu.style.display = "none";
+    }
+
+    else{
+        menu.style.display = "block";
+    }
+}
+
+function toggleDarkMode(){
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+
+</html>

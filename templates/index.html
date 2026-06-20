@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h2>🚀 Welcome to Quiz Management System</h2>
+
+    <p>
+        Test your knowledge with interactive quizzes.
+    <p>
+	....train your brain by practicing quiz....
+    </p>
+
+    <br>
+
+    <h3>Select Subject</h3>
+
+    <div class="subjects">
+
+        <a href="/quiz/physics">
+            <button class="subject-btn">
+                ⚛ Physics
+            </button>
+        </a>
+
+        <a href="/quiz/math">
+            <button class="subject-btn">
+                ➗ Mathematics
+            </button>
+        </a>
+
+        <a href="/quiz/programming">
+            <button class="subject-btn">
+                💻 Programming
+            </button>
+        </a>
+
+        <a href="/quiz/gk">
+            <button class="subject-btn">
+                🌍 General Knowledge
+            </button>
+        </a>
+
+    </div>
+
+</section>
+
+<br><br>
+
+<div class="card">
+
+    <h3>✨ Features</h3>
+
+    <ul>
+        <li>📚 Multiple Questions</li>
+        <li>🏆 Score System</li>
+        <li>🌙 Dark Mode</li>
+        <li>⚡ Fast Quiz Experience</li>
+    </ul>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h3>📖 Available Categories</h3>
+
+    <ol>
+        <li>Physics</li>
+        <li>Mathematics</li>
+        <li>Programming</li>
+        <li>General Knowledge</li>
+    </ol>
+
+</div>
+
+<br>
+
+<footer>
+
+    <hr>
+
+    <p>
+        © 2026 Quiz Management System
+    </p>
+
+</footer>
+
+{% endblock %}
