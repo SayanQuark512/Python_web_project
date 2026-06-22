@@ -1,12 +1,10 @@
 from flask import Flask, render_template, request, redirect, url_for
 import os
+app=Flask(__name__)
 
-app = Flask(__name__)
-
-SAVE_FOLDER = "quiz_results_storage"
+SAVE_FOLDER ="quiz_results_storage"
 os.makedirs(SAVE_FOLDER, exist_ok=True)
-RESULT_FILE = os.path.join(SAVE_FOLDER, "results.txt")
-
+RESULT_FILE =os.path.join(SAVE_FOLDER, "results.txt")
 # Home Page
 @app.route('/')
 def index():
@@ -14,13 +12,13 @@ def index():
 
 @app.route('/quiz/<subject>', methods=['GET', 'POST'])
 def quiz(subject):
-    questions = {}
-    answers = {}
+    questions ={}
+    answers ={}
 
     # Physics Questions
     if subject=="physics":
 
-        questions = {
+        questions ={
             "q1":"SI unit of Force?",
             "q2":"Speed of light is?"
         }
@@ -100,9 +98,9 @@ def quiz(subject):
 def results(username, subject, score):
 
     result ={
-        'username': username,
-        'subject': subject,
-        'score': score
+        'username':username,
+        'subject':subject,
+        'score':score
     }
     return render_template(
         'quiz_results.html',
